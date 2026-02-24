@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment variables (NEVER push secrets)
+.env
+.env.local
+.env.production
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+*.png
+
+# IDE
+.vscode/
+.idea/
+
+# Prisma
+backend/prisma/*.db
+
+# Claude / AI
+.claude/

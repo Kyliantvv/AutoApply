@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id          String   @id @default(uuid())
+  firstName   String
+  lastName    String
+  email       String
+  phone       String?
+  city        String?
+  titles      String[]
+  summary     String   @db.Text
+  skills      String[]
+  education   Json
+  experience  Json
+  cvUrl       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Offer {
+  id            String        @id @default(uuid())
+  title         String
+  company       String
+  location      String?
+  contractType  String?
+  description   String        @db.Text
+  url           String?
+  contactEmail  String?
+  status        OfferStatus   @default(NEW)
+  coverLetters  CoverLetter[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model CoverLetter {
+  id        String   @id @default(uuid())
+  content   String   @db.Text
+  version   Int      @default(1)
+  offer     Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  offerId   String
+  createdAt DateTime @default(now())
+}
+
+enum OfferStatus {
+  NEW
+  LETTER_GENERATED
+  APPLIED
+  INTERVIEW
+  REJECTED
+  ACCEPTED
+}
