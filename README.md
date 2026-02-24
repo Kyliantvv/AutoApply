@@ -1,6 +1,6 @@
-# AutoApply — Générateur de lettres de motivation IA
+# AutoApply
 
-Application full-stack pour gérer vos candidatures et générer des lettres de motivation personnalisées grâce à Claude (Anthropic).
+Application full-stack pour gérer vos candidatures.
 
 ## Stack
 
